@@ -47,7 +47,7 @@ class LayoutTests(unittest.TestCase):
             subprocess.run([sys.executable, "-I", "-c", script], cwd=directory, check=True)
 
     def test_source_and_installed_env_locations(self):
-        self.assertEqual(paths.env_file(), Path(__file__).resolve().parents[1] / ".env")
+        self.assertEqual(paths.env_file(), Path(__file__).resolve().parents[2] / ".env")
         with patch("haven.config.mcp.source_root", return_value=None):
             self.assertEqual(paths.env_file(), Path.cwd() / ".env")
 
@@ -59,7 +59,7 @@ class LayoutTests(unittest.TestCase):
                 self.assertEqual(Settings(_env_file=dotenv).owner_id, "from-process")
 
     def test_prompt_source_and_packaged_resource_match(self):
-        expected = (Path(__file__).resolve().parents[1] / "instructions.md").read_text(
+        expected = (Path(__file__).resolve().parents[2] / "instructions.md").read_text(
             encoding="utf-8"
         )
         self.assertEqual(read_instructions(), expected)
@@ -109,7 +109,7 @@ class LayoutTests(unittest.TestCase):
                 )
 
     def test_mda_declaration_uses_same_standalone_config_loader(self):
-        project = Path(__file__).resolve().parents[1]
+        project = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             config = root / "src/haven/config"
@@ -226,7 +226,7 @@ class McpUpgradeTests(unittest.IsolatedAsyncioTestCase):
             tempfile.TemporaryDirectory() as directory,
             tracing_context(enabled=False),
         ):
-            entry = runpy.run_path(str(Path(__file__).resolve().parents[1] / "agent.py"))["agent"]
+            entry = runpy.run_path(str(Path(__file__).resolve().parents[2] / "agent.py"))["agent"]
             graph = await compile_managed_agent_async(
                 entry,
                 context_root=directory,

@@ -28,7 +28,7 @@ uv run haven "您好"
 - `agent.py`、`identity.py`：MDA 装配与身份声明。
 - `tools/mcp.py`：MDA 0.10 的 MCP 发现入口；业务工具在包内。
 - `instructions.md`：提示词唯一编辑源，构建时加入 wheel 资源。
-- `tests/`：模拟模型及临时数据库的离线回归。
+- `src/tests/`：模拟模型及临时数据库的离线回归。
 
 ```python
 from haven import HavenSession, SessionReply, create_haven, run_once
@@ -39,8 +39,8 @@ from haven import HavenSession, SessionReply, create_haven, run_once
 ## 验证与构建
 
 ```bash
-uv run python -m unittest discover -s tests -v
-uv run ruff check src tests agent.py identity.py tools
+uv run python -m unittest discover -s src/tests -v
+uv run ruff check src agent.py identity.py tools
 uv run pyright
 uv build
 ```

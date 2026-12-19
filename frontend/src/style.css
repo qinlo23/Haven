@@ -1,0 +1,238 @@
+* {
+  box-sizing: border-box;
+}
+main {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: #b8d8f5 url(/sky.png) center/cover;
+  color: #294780;
+  font:
+    16px "Noto Sans SC Variable",
+    system-ui,
+    sans-serif;
+}
+header,
+.tools,
+form,
+small,
+button {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  inset: 24px 3% auto;
+  gap: 10px;
+  z-index: 3;
+}
+strong {
+  font: bold 29px Arial;
+  letter-spacing: 1px;
+}
+small {
+  font-weight: 500;
+  gap: 6px;
+  background: #ffffff99;
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+i {
+  background: #33cba0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tools {
+  margin-left: auto;
+  gap: 12px;
+}
+button {
+  border: 0;
+  cursor: pointer;
+  justify-content: center;
+  color: #4063a3;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffffce;
+  transition: background 0.2s;
+}
+button:hover {
+  background: white;
+}
+.tools button,
+form,
+.bubble,
+section,
+.hint {
+  border: 1px solid white;
+  box-shadow: 0 6px 25px #3766af21;
+}
+section,
+.hint {
+  position: absolute;
+  right: 0;
+  top: 56px;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+}
+p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #6289d8;
+}
+.scene {
+  position: absolute;
+  inset: 14% 0 17%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+}
+.bubble,
+.user {
+  background: #fffffff2;
+  padding: 16px 26px;
+  border-radius: 26px;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  max-width: min(92%, 540px);
+  position: relative;
+  text-align: center;
+}
+.bubble:after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: calc(50% - 12px);
+  border: 12px solid transparent;
+  border-top-color: #fff;
+  border-bottom: none;
+}
+.actor,
+.actor:hover {
+  background: none;
+  width: min(92%, 64vh);
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  filter: drop-shadow(0 8px 8px #3860a33b);
+}
+.actor svg {
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+form,
+.user {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+form {
+  width: min(670px, 92%);
+  background: #fffffff2;
+  border-radius: 50px;
+  padding: 9px 11px;
+  gap: 14px;
+}
+form button {
+  flex: none;
+  background: #eaf3ff;
+}
+.send,
+.send:hover {
+  color: white;
+  background: linear-gradient(135deg, #79acff, #4975dc);
+}
+textarea {
+  resize: none;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font: inherit;
+  background: none;
+  color: inherit;
+  line-height: 26px;
+  max-height: 78px;
+  field-sizing: content;
+}
+textarea::placeholder {
+  color: #8297b9;
+}
+form:focus-within {
+  box-shadow: 0 0 0 3px #6289d850;
+}
+.user,
+.hint {
+  bottom: calc(5% + 80px);
+  background: #537ed3;
+  color: white;
+  font-size: 15px;
+  padding: 10px 20px;
+  max-height: 18%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.hint {
+  top: auto;
+  bottom: 110%;
+  left: 0;
+  right: auto;
+  max-height: none;
+}
+@media (max-width: 650px), (max-height: 650px) {
+  header {
+    top: 10px;
+  }
+  .bubble {
+    font-size: 15px;
+    padding: 12px 16px;
+  }
+  .scene {
+    top: max(70px, 16%);
+    bottom: 18%;
+  }
+  form {
+    bottom: 3%;
+    padding: 6px;
+    gap: 6px;
+  }
+  button {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-height: 460px) {
+  .scene {
+    top: 5%;
+    bottom: 21%;
+  }
+  .bubble {
+    max-width: 45%;
+    padding: 5px;
+    font-size: 13px;
+  }
+  header small {
+    display: none;
+  }
+}
+.talking {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: speak 0.17s infinite alternate;
+}
+@keyframes speak {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+textarea::placeholder {
+  font-family: "Noto Sans SC Variable", sans-serif;
+}

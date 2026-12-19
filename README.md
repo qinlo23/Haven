@@ -4,6 +4,11 @@
 
 面向已确诊慢病（高血压、阿尔兹海默症等）患者的 AI 陪伴型健康管理工具，聚焦 **长期陪伴**、**状态追踪** 与 **风险管理**。
 
+## 本地开发
+
+- [前端](frontend/README.md) 在 `frontend/` 下使用 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
+- [后端](backend/README.md) 在 `backend/` 下使用 `uv sync --locked --extra dev` 和 `uv run python -m haven`。
+
 ## 理念
 
 慢病管理的本质不是"看病"，而是长期行为改变与风险监控。Haven 做两件事：
@@ -26,4 +31,4 @@
 
 ---
 
-> 架构决策记录见 [haven/.docs/adr/](haven/.docs/adr/)
+> 架构决策记录见 [backend/.docs/adr/](backend/.docs/adr/)

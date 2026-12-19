@@ -77,7 +77,7 @@ class HavenTests(unittest.IsolatedAsyncioTestCase):
         )
         prompt = model.seen[0][0]
         self.assertIsInstance(prompt, SystemMessage)
-        instructions = (Path(__file__).resolve().parents[1] / "instructions.md").read_text(
+        instructions = (Path(__file__).resolve().parents[2] / "instructions.md").read_text(
             encoding="utf-8"
         )
         self.assertEqual(prompt.text.count(instructions), 1)

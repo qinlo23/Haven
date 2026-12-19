@@ -44,8 +44,8 @@ uv run mda build               # 构建部署产物
 uv run mda deploy              # 部署到 LangSmith
 uv run mda logs                # 查看部署日志
 uv run mda delete              # 删除部署
-uv run python -m unittest discover -s tests -v
-uv run ruff check src tests agent.py identity.py tools
+uv run python -m unittest discover -s src/tests -v
+uv run ruff check src agent.py identity.py tools
 uv run pyright
 uv build
 ```
@@ -58,7 +58,7 @@ uv build
 ## 项目结构
 
 ```text
-haven/
+backend/
   .python-version      # 固定本地 Python 3.14
   README.md
   pyproject.toml       # 元数据、依赖、Hatchling 与 MDA Python 版本
@@ -82,7 +82,7 @@ haven/
     messages/          # 消息与提示词组装
     reasoning/         # 显式 ReAct
     schemas/
-  tests/               # 离线回归
+  src/tests/               # 离线回归
   .docs/               # ADR、需求与设计
 ```
 

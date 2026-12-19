@@ -407,7 +407,7 @@ class HypertensionTests(unittest.IsolatedAsyncioTestCase):
         await self.consent()
         model = MockModel(replies=[AIMessage(content="收到")])
         result = await self.send(self.graph(model))
-        instructions = (Path(__file__).resolve().parents[1] / "instructions.md").read_text(
+        instructions = (Path(__file__).resolve().parents[2] / "instructions.md").read_text(
             encoding="utf-8"
         )
         self.assertEqual(model.seen[0][0].text.count(instructions), 1)
