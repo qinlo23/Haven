@@ -58,7 +58,7 @@ uv build
 ## 项目结构
 
 ```text
-backend/
+haven-python/
   .python-version      # 固定本地 Python 3.14
   README.md
   pyproject.toml       # 元数据、依赖、Hatchling 与 MDA Python 版本

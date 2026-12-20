@@ -1,6 +1,6 @@
 # DS Virtual Companion
 
-独立的 Vue 3 单页原型，当前覆盖第一、二阶段。使用 Node.js 24 和 pnpm 12.29.0，在 frontend 目录运行
+独立的 Vue 3 单页原型，当前覆盖第一、二阶段。使用 Node.js 24 和 pnpm 12.29.0，在 haven-ts 目录运行
 
 ```sh
 pnpm install --frozen-lockfile

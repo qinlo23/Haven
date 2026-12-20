@@ -6,8 +6,8 @@
 
 ## 本地开发
 
-- [前端](frontend/README.md) 在 `frontend/` 下使用 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
-- [后端](backend/README.md) 在 `backend/` 下使用 `uv sync --locked --extra dev` 和 `uv run python -m haven`。
+- [前端](haven-ts/README.md) 在 `haven-ts/` 下使用 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
+- [后端](haven-python/README.md) 在 `haven-python/` 下使用 `uv sync --locked --extra dev` 和 `uv run python -m haven`。
 
 ## 理念
 
@@ -31,4 +31,4 @@
 
 ---
 
-> 架构决策记录见 [backend/.docs/adr/](backend/.docs/adr/)
+> 架构决策记录见 [haven-python/.docs/adr/](haven-python/.docs/adr/)
