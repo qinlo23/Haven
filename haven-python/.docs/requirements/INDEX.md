@@ -4,7 +4,7 @@
 
 > **⚠️ 历史归档**：SPRINT-0.0.1–0.0.3 是 MDA 重写前的旧架构迭代计划
 > （FastAPI / 自建服务），相关条目已废弃、不适用于当前版本；
-> 现行实现基于 managed-deepagents 0.6.1（`mda dev` / `mda deploy`），技术栈为 Python + LangChain + DeepAgents + SQLAlchemy，无自建 FastAPI 服务。
+> 当前实现见[主项目说明](../../README.md)。
 
 ---
 

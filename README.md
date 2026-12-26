@@ -2,12 +2,19 @@
 
 个人慢病管理智能体 — 你的长期健康伙伴、私人健康顾问。
 
-面向已确诊慢病（高血压、阿尔兹海默症等）患者的 AI 陪伴型健康管理工具，聚焦 **长期陪伴**、**状态追踪** 与 **风险管理**。
+面向已确诊慢病（高血压、阿尔茨海默病等）患者的 AI 陪伴型健康管理工具，聚焦 **长期陪伴**、**状态追踪** 与 **风险管理**。
 
-## 本地开发
+## 主项目
 
-- [TypeScript 全栈工作区](haven-ts/README.md) 在 `haven-ts/` 下使用 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
-- [Python 参考实现](haven-python/README.md) 在 `haven-python/` 下使用 `uv sync --locked --extra dev` 和 `uv run python -m haven`。
+后续开发和文档维护以 [haven-python](haven-python/README.md) 为主，当前聚焦高血压管理。配置好 API 密钥后，在仓库根目录执行以下命令。
+
+```bash
+cd haven-python
+uv sync --locked --extra dev
+uv run python -m haven
+```
+
+[TypeScript 工作区](haven-ts/README.md) 保留供参考。
 
 ## 理念
 
@@ -31,4 +38,4 @@
 
 ---
 
-> 架构决策记录见 [.docs/adrs/](.docs/adrs/)
+[项目文档](haven-python/.docs/README.md) · [变更记录](haven-python/.docs/version.md)

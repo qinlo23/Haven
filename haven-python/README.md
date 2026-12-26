@@ -1,5 +1,7 @@
 # Haven（健健）
 
+这里是 Haven 的主项目，后续开发与维护以此为准。参见[项目文档](.docs/README.md)和[变更记录](.docs/version.md)。
+
 个人高血压管理智能体：记录与转达健康数据，不做医疗诊断。支持独立 LangGraph
 命令行与 MDA 托管入口；一个部署只服务一个人。
 
@@ -19,7 +21,7 @@ uv run haven "您好"
 
 旧命令 `uv run python haven.py` 已由上面的包入口替代。
 交互模式支持 `/approve`、`/reject` 和 `/exit`，详见
-[独立入口说明](../.docs/standalone.md)。
+[独立入口说明](.docs/standalone.md)。
 
 ## 用户目录
 

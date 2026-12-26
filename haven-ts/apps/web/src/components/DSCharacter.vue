@@ -114,5 +114,11 @@ const mouth = "M478 600H558V665H478Z";
 .talking {
   transform-box: view-box;
   transform-origin: 518px 632px;
+  animation: speak 0.17s infinite alternate;
+}
+@keyframes speak {
+  to {
+    transform: scaleY(0.35);
+  }
 }
 </style>

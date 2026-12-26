@@ -22,7 +22,8 @@ Haven（健健）— 个人高血压管理 Managed Deep Agent。基于
 
 ## 核心约束
 
-- **单租户**：一个部署 = 一个人（[ADR-006](.docs/adr/ADR-006-单租户身份模型.md)）。
+- 每次修改代码、配置或文档后，都要在 [变更记录](.docs/version.md) 对应日期下用一句简洁直接的话说明改了什么。
+- **单租户**：一个部署 = 一个人（[ADR-006](.docs/adrs/ADR-006-单租户身份模型.md)）。
   本人 id 由 `HAVEN_OWNER_ID` 配置（默认 `owner`），**不从平台注入身份推导**。
   要服务另一个人 = 再部署一个实例（不同 `HAVEN_OWNER_ID` + 不同库）。
 - **不做医疗诊断**：只记录与转达。血压分级、趋势、紧急判定全部由确定性函数计算，
@@ -178,5 +179,5 @@ haven-python/
 | ------------------------------------------ | -------------------------------- |
 | [instructions.md](instructions.md)         | 健健系统提示（行为规范完整脚本） |
 | [agent.py](agent.py)                       | Agent 装配入口                   |
-| [.docs/adr/](.docs/adr/)                   | 架构决策记录（ADR-001 ~ 008）    |
-| [.docs/requirements/](.docs/requirements/) | 需求文档（SPRINT-0.0.1 ~ 0.0.3） |
+| [.docs/adrs/](.docs/adrs/)                   | 架构决策记录（ADR-001 ~ 010）    |
+| [.docs/requirements/](.docs/requirements/) | 历史需求（SPRINT-0.0.1 ~ 0.0.3） |

@@ -1,6 +1,6 @@
 # Haven 独立入口：显式 StateGraph
 
-模块与适配设计见 [ReAct 首版设计](design/react-v1.md)，四步迁移已接入当前入口。
+模块与适配设计见 [ReAct 首版设计](designs/react-v1.md)，四步迁移已接入当前入口。
 
 现有 `uv run mda dev` / `uv run mda deploy` 继续使用原有入口。`src/haven/session.py` 通过显式 StateGraph
 装配项目 Agent，挂载高血压业务子图，复用 11 个业务工具和原有中间件，无需
@@ -20,7 +20,7 @@ uv run python -m haven "您好"
 ```
 
 独立入口默认使用 `~/.haven/data/haven.db`。个人 `.env`、`config.yaml`、
-旧项目配置的优先级和升级步骤见[用户目录说明](../haven-python/README.md#用户目录)。
+旧项目配置的优先级和升级步骤见[用户目录说明](../README.md#用户目录)。
 实际写入沿用 `DATABASE_URL` 和 `HAVEN_OWNER_ID`；
 试运行前请通过环境变量指定独立的开发数据库，避免操作原有健康数据：
 
