@@ -1,4 +1,4 @@
-"""健健（Haven）—— 0.0.1 个人高血压管理 Managed Deep Agent。
+"""健健（Haven）—— 个人高血压管理 Managed Deep Agent。
 
 - 身份：**单租户（一个部署 = 一个人，见 ADR-006）**。`identity.py` 只回答
   "能不能进"（LangSmith API key 认证）；"进来的是谁"由配置 `HAVEN_OWNER_ID`

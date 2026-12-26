@@ -19,8 +19,9 @@ uv run python -m haven
 uv run python -m haven "您好"
 ```
 
-CLI 在源码模式从项目根目录、wheel 安装后从启动目录的 `.env` 加载模型密钥和业务配置，进程环境优先，模型参数
-沿用 `src/haven/config/model.yaml`。实际写入沿用 `DATABASE_URL` 和 `HAVEN_OWNER_ID`；
+独立入口默认使用 `~/.haven/data/haven.db`。个人 `.env`、`config.yaml`、
+旧项目配置的优先级和升级步骤见[用户目录说明](../haven-python/README.md#用户目录)。
+实际写入沿用 `DATABASE_URL` 和 `HAVEN_OWNER_ID`；
 试运行前请通过环境变量指定独立的开发数据库，避免操作原有健康数据：
 
 ```bash
@@ -60,8 +61,8 @@ DATABASE_URL=sqlite+aiosqlite:///./.data/haven-standalone.db uv run python -m ha
 `create_haven(model=...)` 返回已编译的顶层图，高血压子图只编译一次并直接
 挂载为节点，检查点由顶层统一提供；导入模块时不构建模型。直接调用 `ainvoke` 时必须提供稳定的
 `configurable.thread_id`，并自行处理 `__interrupt__` 和 `Command(resume=...)`。
-`await run_once(text, model=...)` 保留单次便利接口。模型密钥由调用方准备到
-进程环境，CLI 会自行加载 `.env`。直接调用原生图的调用方需遵守同线程串行、
+`await run_once(text, model=...)` 保留单次便利接口。默认模型从进程环境、用户和
+旧版 `.env` 获取模型密钥。直接调用原生图的调用方需遵守同线程串行、
 待确认时只恢复审批的约定，并在恢复前确定性检查紧急输入；推荐使用封装这些
 约束的 `HavenSession`。
 

@@ -1,6 +1,6 @@
 [project]
 name = "haven"
-version = "0.0.1"
+dynamic = ["version"]
 description = "个人慢病管理智能体 — Haven 健健"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -31,6 +31,10 @@ python-version = "3.14"
 requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
+[tool.hatch.version]
+source = "code"
+path = "src/haven/_version.py"
+
 [tool.hatch.metadata]
 # MDA 在开发构建中将 SDK 改为 vendored runtime 的本地直接引用。
 allow-direct-references = true
@@ -43,6 +47,9 @@ packages = ["src/haven"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/haven", "instructions.md", "README.md", "pyproject.toml", "uv.lock", ".python-version", "agent.py", "identity.py", "tools", "tests"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"../VERSION" = "VERSION"
 
 # 开发工具链 —— 不在生产部署中安装。
 #   安装方式：uv sync --extra dev

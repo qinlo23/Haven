@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+from sqlalchemy.engine import URL, make_url
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -23,6 +23,7 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.orm import DeclarativeBase
 
 from haven.config.settings import get_settings
+from haven.storage.migrate import prepare_default_database
 
 _logger = logging.getLogger(__name__)
 
@@ -41,17 +42,23 @@ _init_lock = asyncio.Lock()
 _init_done = False
 
 
-def _sqlite_path(url: str) -> Path | None:
-    """sqlite+aiosqlite:///./.data/haven.db -> Path('./.data/haven.db')；内存库返回 None。"""
-    if not url.startswith("sqlite"):
-        return None
-    match = re.match(r"^sqlite(?:\+[a-z]+)?:///?(.*)$", url)
-    if not match:
-        return None
-    path = match.group(1)
-    if not path or path == ":memory:":
-        return None
-    return Path(path)
+def _prepare_database() -> URL:
+    """仅默认数据库参与迁移，显式指定的 SQLite 路径沿用原来的建目录行为。"""
+    settings = get_settings()
+    if "database_url" not in settings.model_fields_set:
+        # 默认 URL 只由驱动和完整文件名组成。保留路径中的 ? 等合法文件名字符。
+        driver, filename = settings.database_url.split(":///", 1)
+        prepare_default_database(Path(filename))
+        return URL.create(driver, database=filename)
+    url = make_url(settings.database_url)
+    if (
+        url.get_backend_name() == "sqlite"
+        and url.database
+        and url.database != ":memory:"
+        and "uri" not in url.query
+    ):
+        Path(url.database).parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return url
 
 
 async def ensure_initialized() -> None:
@@ -64,21 +71,13 @@ async def ensure_initialized() -> None:
         if _init_done:
             return
         try:
-            settings = get_settings()
-            url = settings.database_url
-
-            sqlite_file = _sqlite_path(url)
-            if sqlite_file is not None:
-                # 阻塞式文件操作放到线程里（langgraph dev 的 blockbuster 会拦截
-                # 事件循环中的同步调用，直接抛 BlockingError）。
-                await asyncio.to_thread(
-                    sqlite_file.parent.mkdir, parents=True, exist_ok=True
-                )
+            # 读配置、准备目录和备份 SQLite 都可能阻塞，放到线程里执行。
+            url = await asyncio.to_thread(_prepare_database)
 
             # SQLite 方言解析相对路径会调 os.getcwd()，同样属于阻塞调用。
             engine = await asyncio.to_thread(create_async_engine, url, echo=False)
             # 注册 ORM 表（导入即注册到 Base.metadata）。
-            from storage import models  # noqa: F401
+            from haven.storage import models  # noqa: F401
 
             async with engine.begin() as conn:
                 await conn.run_sync(Base.metadata.create_all)

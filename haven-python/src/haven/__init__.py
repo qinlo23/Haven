@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from haven._version import __version__ as __version__
+
 if TYPE_CHECKING:
     from haven.session import HavenSession, SessionReply, create_haven, run_once
 

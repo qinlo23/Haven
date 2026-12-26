@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from haven import __version__
 from haven.application.commands import C_PROFILE
 
 onboarding_cancelled = f"已取消建档。需要时输入 {C_PROFILE} 重新开始。"
@@ -87,4 +88,4 @@ def onboarding_invalid_weight(minimum: int, maximum: int, text: str) -> str:
     return f"体重需在 {minimum}-{maximum} 公斤之间，收到 {text}。请确认后重试。"
 
 
-onboarding_unsupported_disease = "0.0.1 版本仅支持登记高血压。"
+onboarding_unsupported_disease = f"{__version__} 版本仅支持登记高血压。"

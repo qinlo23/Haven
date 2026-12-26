@@ -39,8 +39,8 @@ from haven.safety.emergency import (
 def create_haven(*, model: BaseChatModel | None = None):
     """创建独立 Agent，调用方使用 ainvoke；可注入离线模型用于验证。
 
-    不在导入时创建模型。模型密钥由调用方提供的进程环境读取；CLI 会加载
-    项目 .env。顶层处理急救与命令，业务子图处理 ReAct，统一持有内存检查点。
+    不在导入时创建模型。默认模型从进程环境、用户及项目 .env 获取密钥。
+    顶层处理急救与命令，业务子图处理 ReAct，统一持有内存检查点。
     """
     selected_model = model if model is not None else get_settings().chat_model
     business = build_hypertension_agent(model=selected_model)

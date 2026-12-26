@@ -1,4 +1,4 @@
-"""隐私同意工具 —— 0.0.1 一切健康数据操作之前的闸门。
+"""隐私同意工具 —— 一切健康数据操作之前的闸门。
 
 同意为一次性（同调用者重复同意不落重复行、不重复审计）。
 界面入口统一为 /consent 命令（中文「同意隐私政策」等说法仍可用）。
@@ -64,7 +64,7 @@ async def consent_status(runtime: OptionalToolRuntime = None) -> ConsentStatusRe
 
 @tool(parse_docstring=True)
 async def record_consent(runtime: OptionalToolRuntime = None) -> ConsentRecordResult:
-    """记录当前用户的隐私同意（政策版本 0.0.1）。
+    """记录当前用户的隐私同意（当前政策版本）。
 
     仅在用户明确表示同意后调用。重复调用幂等：已有同意记录时返回确认而不重复写入。
     """

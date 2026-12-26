@@ -48,14 +48,14 @@ class LayoutTests(unittest.TestCase):
 
     def test_source_and_installed_env_locations(self):
         self.assertEqual(paths.env_file(), Path(__file__).resolve().parents[2] / ".env")
-        with patch("haven.config.mcp.source_root", return_value=None):
+        with patch("haven.config.paths.source_root", return_value=None):
             self.assertEqual(paths.env_file(), Path.cwd() / ".env")
 
     def test_environment_overrides_dotenv(self):
         with tempfile.TemporaryDirectory() as directory:
             dotenv = Path(directory) / ".env"
             dotenv.write_text("HAVEN_OWNER_ID=from-file\n", encoding="utf-8")
-            with patch.dict(os.environ, {"HAVEN_OWNER_ID": "from-process"}):
+            with patch.dict(os.environ, {"HAVEN_HOME": directory, "HAVEN_OWNER_ID": "from-process"}):
                 self.assertEqual(Settings(_env_file=dotenv).owner_id, "from-process")
 
     def test_prompt_source_and_packaged_resource_match(self):
@@ -87,7 +87,10 @@ class LayoutTests(unittest.TestCase):
             with (
                 patch.object(mcp, "_MCP_FILE", config),
                 patch.object(mcp, "_ENV_FILE", dotenv),
-                patch.dict(os.environ, {"HAVEN_TEST_MCP_TOKEN": "process-placeholder"}),
+                patch.dict(
+                    os.environ,
+                    {"HAVEN_HOME": directory, "HAVEN_TEST_MCP_TOKEN": "process-placeholder"},
+                ),
             ):
                 self.addCleanup(mcp.load_mcp_servers.cache_clear)
                 self.addCleanup(mcp._dotenv.cache_clear)
@@ -118,6 +121,7 @@ class LayoutTests(unittest.TestCase):
             (root / "pyproject.toml").write_text("", encoding="utf-8")
             shutil.copy2(project / "tools/mcp.py", root / "tools/mcp.py")
             shutil.copy2(project / "src/haven/config/mcp.py", config / "mcp.py")
+            shutil.copy2(project / "src/haven/config/paths.py", config / "paths.py")
             (config / "mcp.json").write_text(
                 '{"docs": {"url": "https://example.invalid/mcp", '
                 '"include_tools": ["search"], "default_tool_timeout": 20}}',

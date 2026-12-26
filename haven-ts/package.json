@@ -1,6 +1,5 @@
 {
   "name": "ds-virtual-companion",
-  "version": "1.0.0",
   "description": "",
   "scripts": {
     "dev": "vite",

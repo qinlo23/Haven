@@ -5,9 +5,8 @@ from __future__ import annotations
 import argparse
 import asyncio
 
-from dotenv import load_dotenv
-
-from haven.config.paths import env_file
+from haven import __version__
+from haven.config.user import UserConfigError
 from haven.session import HavenSession, run_once
 
 
@@ -31,11 +30,10 @@ def chat() -> None:
 def main() -> int:
     """无参数进入多轮交互，带消息参数保留单次模式。"""
     parser = argparse.ArgumentParser(description="健健独立入口（多轮对话与人工确认）")
+    parser.add_argument("--version", action="version", version=f"haven {__version__}")
     parser.add_argument("message", nargs="?", help="单次消息；省略时进入多轮交互")
     args = parser.parse_args()
     try:
-        # python-dotenv 已由 pydantic-settings 引入，不新增依赖或改动版本组合。
-        load_dotenv(env_file(), override=False)
         if args.message is None:
             chat()
         else:
@@ -45,7 +43,9 @@ def main() -> int:
         return 0
     except KeyboardInterrupt:
         return 0
+    except UserConfigError as exc:
+        print(f"启动失败，{exc}")
+        return 1
     except Exception:  # noqa: BLE001 —— 配置或启动失败时不打印密钥和健康数据
         print("启动失败，请检查依赖、模型配置和 .env。")
         return 1
-

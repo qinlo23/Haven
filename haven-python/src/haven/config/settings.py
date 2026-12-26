@@ -11,26 +11,39 @@ mda CLI 的裸解释器导入的连接器链路上，必须纯标准库；本模
 模块头，改动包结构前先读那一段。
 """
 
+from __future__ import annotations
+
 import logging
 from functools import lru_cache
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from langchain.chat_models import init_chat_model
 from langchain.rate_limiters import InMemoryRateLimiter
 from pydantic import BaseModel, Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import (
+    BaseSettings,
+    DotEnvSettingsSource,
+    InitSettingsSource,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+)
 
+from haven.config import paths
 from haven.config.mcp import load_mcp_servers
 from haven.config.model import AgentModelSettings, load_model_name, load_model_params
-from haven.config.paths import env_file
+from haven.config.user import load_model_environment, load_user_config
 
 if TYPE_CHECKING:
     from langchain_core.language_models.chat_models import BaseChatModel
 
 _logger = logging.getLogger(__name__)
 
-#: 开发默认 SQLite；部署须为 PostgreSQL（同一 SQLAlchemy URL 互换）。
-DEFAULT_DATABASE_URL = "sqlite+aiosqlite:///./.data/haven.db"
+
+def default_database_url() -> str:
+    """在实例化时定位用户目录，显式 DATABASE_URL 仍优先。"""
+    return f"sqlite+aiosqlite:///{paths.database_path().as_posix()}"
+
+
 #: MCP 工具调用的默认超时（秒）——单次外部调用不许拖住整轮对话。
 DEFAULT_MCP_TOOL_TIMEOUT = 20.0
 
@@ -55,14 +68,43 @@ class McpServerSettings(BaseModel):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=env_file(),
+        hide_input_in_errors=True,
         env_file_encoding="utf-8",
         extra="ignore",
         # .env 中留空的占位（DATABASE_URL=）不覆盖默认值。
         env_ignore_empty=True,
     )
 
-    database_url: str = DEFAULT_DATABASE_URL
+    def __init__(self, **values: Any) -> None:
+        values.setdefault("_env_file", paths.env_file())
+        super().__init__(**values)
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        """按优先级从高到低装配。Pydantic 会按键合并模型参数。"""
+        sources = [init_settings, env_settings]
+        if paths.use_user_config():
+            sources.extend(
+                (
+                    DotEnvSettingsSource(settings_cls, env_file=paths.user_env_file()),
+                    InitSettingsSource(settings_cls, load_user_config()),
+                )
+            )
+        return (
+            *sources,
+            dotenv_settings,
+            file_secret_settings,
+            InitSettingsSource(settings_cls, {"model_params": load_model_params()}),
+        )
+
+    database_url: str = Field(default_factory=default_database_url)
     #: 模型名称 —— 从 `config/model.yaml` 的 `model.name` 读取；
     #: YAML 缺失/未写则取代码默认值（DEFAULT_AGENT_MODEL）。
     agent_model: str = Field(default_factory=load_model_name)
@@ -73,22 +115,7 @@ class Settings(BaseSettings):
     owner_id: str = Field(default="owner", validation_alias="HAVEN_OWNER_ID")
     log_level: str = "INFO"
 
-    @property
-    def model_params(self) -> AgentModelSettings:
-        """模型推理参数 —— YAML 覆盖默认值，YAML 缺失/缺项则取默认值。
-
-        读取 `config/model.yaml`（与 `config/mcp.json` 同目录）；
-        YAML 中未写的项自动取 `AgentModelSettings` 的 Field(default=...)。
-        解析结果已缓存，调用路径上无 IO 开销。
-        """
-        defaults = AgentModelSettings()
-        try:
-            yaml_values = load_model_params()
-            if yaml_values:
-                return AgentModelSettings(**{**defaults.model_dump(), **yaml_values})
-        except Exception as exc:  # noqa: BLE001 —— 配错了不炸启动
-            _logger.warning("config/model.yaml 解析失败，使用默认值：%s", exc)
-        return defaults
+    model_params: AgentModelSettings = Field(default_factory=AgentModelSettings)
 
     @property
     def rate_limiter(self) -> InMemoryRateLimiter | None:
@@ -115,6 +142,7 @@ class Settings(BaseSettings):
         `init_chat_model` 注入，调用方无需感知细节。
         """
         params = self.model_params
+        load_model_environment()
         return init_chat_model(
             self.agent_model,
             temperature=params.temperature,
@@ -139,6 +167,7 @@ class Settings(BaseSettings):
         温度固定为 0.0（分类/判断类任务），其他参数复用主模型配置。
         """
         params = self.model_params
+        load_model_environment()
         return init_chat_model(
             self.agent_model,
             temperature=0.0,
@@ -163,10 +192,8 @@ class Settings(BaseSettings):
                 name: McpServerSettings.model_validate(raw)
                 for name, raw in load_mcp_servers().items()
             }
-        except Exception as exc:  # noqa: BLE001 —— fail-closed
-            _logger.warning(
-                "config/mcp.json 配置无效，MCP 已关闭（fail-closed）：%s", exc
-            )
+        except Exception:  # noqa: BLE001 —— 校验异常可能包含敏感请求头
+            _logger.warning("mcp.json 配置无效，MCP 已关闭。")
             return {}
 
 

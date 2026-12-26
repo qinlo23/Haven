@@ -1,4 +1,4 @@
-"""健康建档工具（0.0.1：高血压）。
+"""健康建档工具（当前版本：高血压）。
 
 字段词表、状态机与逐字段校验集中在 `application/onboarding.py` ——
 **建档草稿（保存中）与正式建档（保存时）共用同一套规则**，不会两处判出
@@ -97,7 +97,7 @@ async def save_health_profile(
     """保存（或更新）健康档案。
 
     须先获得用户同意的隐私政策，且用户已确认建档摘要后调用。
-    0.0.1 仅支持登记高血压。成功时在同一事务内删除建档草稿。
+    当前版本仅支持登记高血压。成功时在同一事务内删除建档草稿。
     整档重写语义：省略可跳过项等于清空它，不做「不传即不改」的隐藏规则。
 
     Args:
@@ -177,7 +177,7 @@ async def save_health_profile(
                 profile.height_cm = height
                 profile.weight_kg = weight
                 profile.updated_at = datetime.now(UTC)
-            # 0.0.1 单一健康问题：整档重写，删除旧记录避免重复行。
+            # 当前仅支持单一健康问题，整档重写时删除旧记录避免重复行。
             await session.execute(delete(DiseaseRecord).where(DiseaseRecord.user_id == uid))
             session.add(
                 DiseaseRecord(

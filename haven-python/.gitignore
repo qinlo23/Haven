@@ -12,6 +12,7 @@
 
 # Local database (dev sqlite).
 .data/
+.haven/
 
 # Legacy Harbor env scripts and run output stay local; other compiled evals/ are checked in.
 evals/harbor-env.sh

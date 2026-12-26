@@ -6,13 +6,15 @@
 
 from __future__ import annotations
 
+import logging
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+_logger = logging.getLogger(__name__)
 _MODEL_FILE = Path(__file__).resolve().parent / "model.yaml"
 #: 默认模型（MDA 格式 <provider>:<model>）
 DEFAULT_AGENT_MODEL = "deepseek:deepseek-v4-flash"
@@ -22,11 +24,16 @@ def _load_raw() -> dict[str, Any]:
     """加载 model.yaml 原始数据；文件缺失/空/非 dict → 返回 {}。"""
     try:
         text = _MODEL_FILE.read_text(encoding="utf-8")
-    except OSError:
+    except FileNotFoundError:
         return {}
-    if not text.strip():
+    except OSError, UnicodeError:
+        _logger.warning("无法读取内置 model.yaml，使用代码默认值。")
         return {}
-    data = yaml.safe_load(text)
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError:
+        _logger.warning("内置 model.yaml 格式无效，使用代码默认值。")
+        return {}
     if not isinstance(data, dict):
         return {}
     return {str(k): v for k, v in data.items() if v is not None}
@@ -40,7 +47,11 @@ def load_model_params() -> dict[str, Any]:
     if isinstance(model_node, dict):
         params = model_node.get("params")
         if isinstance(params, dict):
-            return {str(k): v for k, v in params.items() if v is not None}
+            values = {str(k): v for k, v in params.items() if v is not None}
+            try:
+                return AgentModelSettings.model_validate(values).model_dump(exclude_unset=True)
+            except ValidationError:
+                _logger.warning("内置 model.yaml 推理参数无效，使用代码默认值。")
     return {}
 
 
@@ -57,12 +68,9 @@ def load_model_name() -> str:
 
 
 class AgentModelSettings(BaseModel):
-    """模型推理参数 —— 从 `config/model.yaml` 加载，代码默认值兜底。
+    """推理参数按来源逐项覆盖，未配置时使用下列默认值及校验范围。"""
 
-    所有参数均可被 `config/model.yaml` 覆盖；缺项/文件缺失则取此处的默认值。
-    与 `.env` 不同：这些是产品语义参数（医疗场景调参），不是部署参数，
-    走 YAML 而非环境变量是为了版本可控、代码评审可追踪。
-    """
+    model_config = ConfigDict(extra="forbid")
 
     temperature: float = Field(default=0.3, ge=0.0, le=2.0)
     max_tokens: int = Field(default=4096, ge=1, le=128000)
