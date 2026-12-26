@@ -57,7 +57,7 @@ onUnmounted(() => {
         </button>
         <section v-if="settings">
           <label>角色动画 <input type="checkbox" v-model="ds.animate" /></label>
-          <p>本地演示 · Mock</p>
+          <p>{{ chat.mock ? "本地演示 · Mock" : "Haven · 本地服务" }}</p>
         </section>
       </div>
     </header>

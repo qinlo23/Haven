@@ -1,0 +1,9 @@
+{
+  "name": "@haven/cli",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@haven/agent": "workspace:*"
+  }
+}

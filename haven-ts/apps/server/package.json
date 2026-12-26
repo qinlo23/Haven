@@ -1,0 +1,14 @@
+{
+  "name": "@haven/server",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "dev": "node --watch src/main.ts"
+  },
+  "dependencies": {
+    "@haven/agent": "workspace:*",
+    "@haven/shared": "workspace:*",
+    "fastify": "^5"
+  }
+}

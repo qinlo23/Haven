@@ -6,8 +6,8 @@
 
 ## 本地开发
 
-- [前端](haven-ts/README.md) 在 `haven-ts/` 下使用 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
-- [后端](haven-python/README.md) 在 `haven-python/` 下使用 `uv sync --locked --extra dev` 和 `uv run python -m haven`。
+- [TypeScript 全栈工作区](haven-ts/README.md) 在 `haven-ts/` 下使用 `pnpm install --frozen-lockfile` 和 `pnpm dev`。
+- [Python 参考实现](haven-python/README.md) 在 `haven-python/` 下使用 `uv sync --locked --extra dev` 和 `uv run python -m haven`。
 
 ## 理念
 
@@ -31,4 +31,4 @@
 
 ---
 
-> 架构决策记录见 [haven-python/.docs/adr/](haven-python/.docs/adr/)
+> 架构决策记录见 [.docs/adrs/](.docs/adrs/)

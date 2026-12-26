@@ -1,0 +1,15 @@
+{
+  "name": "@haven/agent",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@haven/database": "workspace:*",
+    "@haven/config": "workspace:*",
+    "@haven/core": "workspace:*",
+    "@haven/shared": "workspace:*",
+    "@langchain/langgraph": "^1",
+    "@langchain/openai": "^1",
+    "@langchain/core": "^1"
+  }
+}

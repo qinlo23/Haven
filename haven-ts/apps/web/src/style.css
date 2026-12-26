@@ -236,3 +236,4 @@ form:focus-within {
 textarea::placeholder {
   font-family: "Noto Sans SC Variable", sans-serif;
 }
+.bubble, .user { overflow-wrap: anywhere; max-height: 28vh; overflow-y: auto; }
